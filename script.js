@@ -433,7 +433,7 @@ function removeDoctorRow(linkElement) {
     }
 }
 
-// Check Patient Details Search & DOM Filtering
+// Check Patient Details
 function searchPatientDetails(event) {
     if (event) {
         event.preventDefault();
@@ -470,7 +470,7 @@ function searchPatientDetails(event) {
     return false;
 }
 
-// Manage Receptionist Search & DOM Row Removal
+// Manage Receptionist
 function searchReceptionists() {
     var searchInput = document.getElementById("receptionistSearchInput");
     var noResultSpan = document.getElementById("receptionistNoResult");
