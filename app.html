@@ -1,51 +1,58 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Check Appointments</title>
- <link rel="stylesheet" href="common.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Appointments</title>
+    <link rel="stylesheet" href="common.css">
 </head>
+<body class="doctor-dashboard-page">
 
-<body style="text-align: center;">
+    <header class="doctor-header">
+        <div class="doctor-info">
+            <h1>Check Appointments</h1>
+           
+    </header>
 
-<h2>Check Appointments</h2>
+    <main class="dashboard-main">
+        <form method="POST">
+            <div>
+                <label for="patient_id">Patient ID:</label>
+                <input type="text" id="patient_id" name="patient_id" style="display: block; margin: auto;" required>
+            </div>
 
-<form method="POST">
+            <br>
 
-<div>
-<label for="patient_id">Patient ID:</label>
-<input type="text" id="patient_id" name="patient_id"
-style="display: block; margin: auto;" required>
-</div>
+            <div>
+                <label for="appointment_date">Appointment Date:</label>
+                <input type="date" id="appointment_date" name="appointment_date" style="display: block; margin: auto;" required>
+            </div>
 
-<br>
+            <br>
 
-<div>
-<label for="appointment_date">Appointment Date:</label>
-<input type="date" id="appointment_date" name="appointment_date"
-style="display: block; margin: auto;" required>
-</div>
+            <div>
+                <label for="appointment_time">Appointment Time:</label>
+                <input type="time" id="appointment_time" name="appointment_time" style="display: block; margin: auto;" required>
+            </div>
 
-<br>
+            <br>
 
-<div>
-<label for="appointment_time">Appointment Time:</label>
-<input type="time" id="appointment_time" name="appointment_time"
-style="display: block; margin: auto;" required>
-</div>
+            <div class="dashboard-buttons">
+                <button type="submit">Check Appointment</button>
+            </div>
+        </form>
 
-<br>
+        <br>
 
-<button type="submit">Check Appointment</button>
+        <div class="dashboard-buttons">
+            <button type="button" onclick="window.location.href='dash.html'">Back</button>
+        </div>
+    </main>
 
-</form>
-
-<br>
-
-<button type="button" onclick="window.location.href='dash.html'">
-Back
-</button>
+    <footer class="hospital-footer">
+        <p>Hazratt Muhammad (sa.) International Hospital.</p>
+        <p>All rights reserved</p>
+    </footer>
 
 </body>
 </html>
