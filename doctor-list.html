@@ -27,39 +27,58 @@
 
     <div class="container">
 
-        <table>
-            <tr>
-                <th>Doctor Name</th>
-                <th>Specialization</th>
-                <th>Qualification</th>
-                <th>Experience</th>
-                <th>Available Time</th>
-            </tr>
+     <input type="text" id="doctorSearch"
+           placeholder="Search by doctor name or specialization..."
+           onkeyup="searchPatientDoctors()">
+    </div>
 
-            <tr>
-                <td>Dr. Rahim Ahmed</td>
-                <td>Medicine</td>
-                <td>MBBS</td>
-                <td>5 Years</td>
-                <td>10 AM - 2 PM</td>
-            </tr>
+    <div class="container">
 
-            <tr>
-                <td>Dr. Sara Islam</td>
-                <td>Cardiology</td>
-                <td>MBBS, MD</td>
-                <td>8 Years</td>
-                <td>4 PM - 8 PM</td>
-            </tr>
+        <table id="doctorTable">
+    <tr>
+        <th>Doctor Name</th>
+        <th>Specialization</th>
+        <th>Qualification</th>
+        <th>Experience</th>
+        <th>Available Time</th>
+    </tr>
 
-            <tr>
-                <td>Dr. Kamal Hossain</td>
-                <td>Neurology</td>
-                <td>MBBS, FCPS</td>
-                <td>6 Years</td>
-                <td>11 AM - 3 PM</td>
-            </tr>
-        </table>
+    <tr>
+        <td>Dr. Tariq Mahmud</td>
+        <td>Cardiology</td>
+        <td>Not Available</td>
+        <td>Not Available</td>
+        <td>Not Available</td>
+    </tr>
+
+    <tr>
+        <td>Dr. Farhana Rahman</td>
+        <td>Neurology</td>
+        <td>Not Available</td>
+        <td>Not Available</td>
+        <td>Not Available</td>
+    </tr>
+
+    <tr>
+        <td>Dr. Kamrul Hasan</td>
+        <td>Orthopedics</td>
+        <td>Not Available</td>
+        <td>Not Available</td>
+        <td>Not Available</td>
+    </tr>
+
+    <tr>
+        <td>Dr. Nusrat Jahan</td>
+        <td>Not Available</td>
+        <td>Not Available</td>
+        <td>Not Available</td>
+        <td>Not Available</td>
+    </tr>
+</table>
+
+        <p id="noDoctorFound" style="display: none;">
+          No Doctor Found! 
+         </p>
 
         <br>
 
@@ -75,6 +94,8 @@
         <p>Hospital Management System</p>
         <p>© 2026 All Rights Reserved</p>
     </footer>
+
+    <script src="script.js"></script>
 
 </body>
 </html>

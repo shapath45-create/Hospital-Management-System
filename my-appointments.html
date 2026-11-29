@@ -16,9 +16,20 @@
             <p>View your appointment information below.</p>
         </div>
 
+        <div class="appointment-search">
+    <input type="text" id="appointmentSearch"
+           placeholder="Search by Appointment ID or Doctor Name...">
+
+    <select id="statusFilter">
+        <option value="">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="confirmed">Confirmed</option>
+    </select>
+    </div>
+
         <div class="table-container">
 
-            <table class="appointment-table">
+            <table class="appointment-table" id="appointmentTable">
 
                 <tr>
                     <th>Appointment ID</th>
@@ -30,24 +41,28 @@
                 </tr>
 
                 <tr>
-                    <td>101</td>
-                    <td>Dr. Rahman</td>
-                    <td>Medicine</td>
-                    <td>2026-11-01</td>
-                    <td>10:00 AM</td>
-                    <td>Pending</td>
-                </tr>
+                 <td>101</td>
+                <td>Dr. Tariq Mahmud</td>
+                <td>Cardiology</td>
+                <td>2026-11-01</td>
+                <td>10:00 AM</td>
+                <td>Pending</td>
+                    </tr>
 
                 <tr>
                     <td>102</td>
-                    <td>Dr. Ahmed</td>
-                    <td>Cardiology</td>
+                    <td>Dr. Farhana Rahman</td>
+                    <td>Neurology</td>
                     <td>2026-11-05</td>
                     <td>11:00 AM</td>
                     <td>Confirmed</td>
                 </tr>
 
             </table>
+
+            <p id="noAppointmentFound" style="display: none;">
+             No Appointment Found!
+            </p>
 
         </div>
 
@@ -60,6 +75,8 @@
         </div>
 
     </div>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
