@@ -728,3 +728,76 @@ if (appointmentTable) {
     searchInput.addEventListener("input", filterAppointments);
     statusFilter.addEventListener("change", filterAppointments);
 } 
+
+document.addEventListener("DOMContentLoaded", function () {
+    const loginForm = document.querySelector(".login-form");
+    const userIdInput = document.getElementById("userId");
+    const passwordInput = document.getElementById("password");
+
+    if (!loginForm || !userIdInput || !passwordInput) return;
+
+    function createErrorElement(id) {
+        const span = document.createElement("span");
+        span.id = id;
+        span.style.color = "#e74c3c";
+        span.style.fontSize = "13px";
+        span.style.display = "none";
+        span.style.marginTop = "4px";
+        span.style.marginBottom = "8px";
+        return span;
+    }
+
+    const idError = createErrorElement("idError");
+    const passwordError = createErrorElement("passwordError");
+
+    userIdInput.insertAdjacentElement("afterend", idError);
+    passwordInput.insertAdjacentElement("afterend", passwordError);
+
+    function setFieldError(inputEl, errorEl, message) {
+        inputEl.style.border = "1.5px solid #e74c3c";
+        errorEl.textContent = message;
+        errorEl.style.display = "block";
+    }
+
+    function clearFieldError(inputEl, errorEl) {
+        inputEl.style.border = "1px solid #ccc";
+        errorEl.textContent = "";
+        errorEl.style.display = "none";
+    }
+
+    userIdInput.addEventListener("input", function () {
+        clearFieldError(userIdInput, idError);
+    });
+
+    passwordInput.addEventListener("input", function () {
+        clearFieldError(passwordInput, passwordError);
+    });
+
+    loginForm.addEventListener("reset", function () {
+        clearFieldError(userIdInput, idError);
+        clearFieldError(passwordInput, passwordError);
+    });
+
+    loginForm.addEventListener("submit", function (event) {
+        clearFieldError(userIdInput, idError);
+        clearFieldError(passwordInput, passwordError);
+
+        let isValid = true;
+        const rawId = userIdInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!/^-?\d+$/.test(rawId)) {
+            setFieldError(userIdInput, idError, "ID must be an integer.");
+            isValid = false;
+        }
+
+        if (password.length < 4) {
+            setFieldError(passwordInput, passwordError, "Password must be at least 4 characters.");
+            isValid = false;
+        }
+
+        if (!isValid) {
+            event.preventDefault();
+        }
+    });
+});
