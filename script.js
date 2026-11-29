@@ -514,3 +514,217 @@ function removeReceptionistRow(linkElement) {
         searchReceptionists();
     }
 }
+
+const appointmentForm = document.getElementById("appointmentForm");
+
+if (appointmentForm) {
+
+    appointmentForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const patientName = document.getElementById("patient_name").value.trim();
+        const department = document.getElementById("department").value;
+        const doctor = document.getElementById("doctor").value;
+        const appointmentDate = document.getElementById("date").value;
+        const appointmentTime = document.getElementById("time").value;
+
+
+        if (!/^[A-Za-z ]+$/.test(patientName)) {
+    alert("Patient name should contain only letters.");
+    return;
+        }
+
+        if (department === "") {
+            alert("Please select a department.");
+            return;
+        }
+
+        if (doctor === "") {
+            alert("Please select a doctor.");
+            return;
+        }
+
+        if (appointmentDate === "") {
+            alert("Please select appointment date.");
+            return;
+        }
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const selectedDate = new Date(appointmentDate + "T00:00:00");
+
+        if (selectedDate < today) {
+            alert("Appointment date cannot be in the past.");
+            return;
+        }
+
+        if (appointmentTime === "") {
+            alert("Please select preferred time.");
+            return;
+        }
+
+        alert("Appointment request submitted successfully!");
+
+        appointmentForm.reset();
+
+    });
+
+}
+
+const profileForm = document.getElementById("profileForm");
+
+if (profileForm) {
+
+    profileForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const address = document.getElementById("address").value.trim();
+
+        if (name === "") {
+            alert("Please enter your full name.");
+            return;
+        }
+
+        if (!/^[A-Za-z ]+$/.test(name)) {
+            alert("Name should contain only letters.");
+            return;
+        }
+
+        if (email === "" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+        if (!/^01[3-9][0-9]{8}$/.test(phone)) {
+            alert("Please enter a valid Bangladeshi phone number.");
+            return;
+        }
+
+        if (address === "") {
+            alert("Please enter your address.");
+            return;
+        }
+
+        alert("Profile updated successfully!");
+
+    });
+
+}
+
+function searchPatientDoctors() {
+
+    const input = document.getElementById("doctorSearch").value.toLowerCase();
+    const table = document.getElementById("doctorTable");
+    const rows = table.getElementsByTagName("tr");
+    const noDoctorFound = document.getElementById("noDoctorFound");
+
+    let found = 0;
+
+    for (let i = 1; i < rows.length; i++) {
+
+        const doctorName = rows[i].getElementsByTagName("td")[0].textContent.toLowerCase();
+        const specialization = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();
+
+        if (doctorName.includes(input) || specialization.includes(input)) {
+            rows[i].style.display = "";
+            found++;
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+
+    if (found === 0) {
+        noDoctorFound.style.display = "block";
+    } else {
+        noDoctorFound.style.display = "none";
+    }
+}
+
+function searchPrescriptions() {
+
+    const input = document.getElementById("prescriptionSearch").value.toLowerCase();
+    const table = document.getElementById("prescriptionTable");
+    const rows = table.getElementsByTagName("tr");
+    const noPrescriptionFound = document.getElementById("noPrescriptionFound");
+
+    let found = 0;
+
+    for (let i = 1; i < rows.length; i++) {
+
+        const doctorName = rows[i].getElementsByTagName("td")[0].textContent.toLowerCase();
+        const diagnosis = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();
+        const medicine = rows[i].getElementsByTagName("td")[2].textContent.toLowerCase();
+
+        if (doctorName.includes(input) ||
+            diagnosis.includes(input) ||
+            medicine.includes(input)) {
+
+            rows[i].style.display = "";
+            found++;
+
+        } else {
+
+            rows[i].style.display = "none";
+
+        }
+    }
+
+    if (found === 0) {
+        noPrescriptionFound.style.display = "block";
+    } else {
+        noPrescriptionFound.style.display = "none";
+    }
+}  
+
+
+const appointmentTable = document.getElementById("appointmentTable");
+
+if (appointmentTable) {
+
+    const searchInput = document.getElementById("appointmentSearch");
+    const statusFilter = document.getElementById("statusFilter");
+
+    function filterAppointments() {
+
+        const searchValue = searchInput.value.toLowerCase();
+        const selectedStatus = statusFilter.value.toLowerCase();
+
+        const rows = appointmentTable.getElementsByTagName("tr");
+        const noAppointmentFound = document.getElementById("noAppointmentFound");
+
+        let found = 0;
+
+        for (let i = 1; i < rows.length; i++) {
+
+            const appointmentID = rows[i].cells[0].textContent.toLowerCase();
+            const doctorName = rows[i].cells[1].textContent.toLowerCase();
+            const status = rows[i].cells[5].textContent.toLowerCase();
+
+            const matchesSearch =
+                appointmentID.includes(searchValue) ||
+                doctorName.includes(searchValue);
+
+            const matchesStatus =
+                selectedStatus === "" || status === selectedStatus;
+
+            if (matchesSearch && matchesStatus) {
+                rows[i].style.display = "";
+                found++;
+            } else {
+                rows[i].style.display = "none";
+            }
+        }
+
+        noAppointmentFound.style.display =
+            found === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterAppointments);
+    statusFilter.addEventListener("change", filterAppointments);
+} 
