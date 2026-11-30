@@ -315,7 +315,7 @@ function resetDepartmentFormDOM() {
     if (headInput) headInput.style.borderColor = "";
 }
 
-// Add Ward Form Validation & DOM Manipulation
+// Add Ward
 function validateWardForm() {
     var nameInput = document.getElementById("wardName");
     var codeInput = document.getElementById("wardCode");
