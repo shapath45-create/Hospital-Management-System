@@ -926,3 +926,82 @@ body.doctor-dashboard-page .hospital-footer p {
     margin: 0;
     color: #ffffff;
 }
+
+/* Admin theme & validation notices */
+html[data-theme="dark"] body {
+    background-color: #121212;
+    color: #f1f5f9;
+}
+
+html[data-theme="dark"] .admin-container {
+    background-color: #1e293b;
+    color: #f1f5f9;
+}
+
+.admin-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.theme-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0 12px;
+}
+
+.admin-status-bar {
+    max-width: 720px;
+    margin: 14px auto 0;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    background: #eef2f6;
+    color: #0f172a;
+}
+
+.validation-notice {
+    max-width: 720px;
+    margin: 10px auto 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+    background: #0f172a !important;
+    background-color: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .navbar {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+}
+
+html[data-theme="dark"] .navbar a:not(.submit-btn):not(.login-btn):not(.role-link) {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .admin-status-bar {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .admin-container,
+html[data-theme="dark"] .admin-container form {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    color: #f1f5f9 !important;
+}
