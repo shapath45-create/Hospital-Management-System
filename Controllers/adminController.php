@@ -6,7 +6,6 @@ session_start();
 $allowedThemes = ['light', 'dark'];
 $errors = [];
 
-// 1. Session validation: user_name
 $adminName = 'Admin';
 if (isset($_SESSION['user_name']) && is_string($_SESSION['user_name'])) {
     $trimmedName = trim($_SESSION['user_name']);
@@ -17,7 +16,6 @@ if (isset($_SESSION['user_name']) && is_string($_SESSION['user_name'])) {
     }
 }
 
-// 2. Cookie validation: admin_last_visit (last visit stays in cookie)
 $lastVisit = 'This is your first visit';
 if (isset($_COOKIE['admin_last_visit']) && is_string($_COOKIE['admin_last_visit'])) {
     $cookieVisit = trim($_COOKIE['admin_last_visit']);
@@ -37,7 +35,6 @@ setcookie('admin_last_visit', $currentVisit, [
     'samesite' => 'Lax',
 ]);
 
-// 3. Session-based theme (15 seconds TTL)
 $theme = 'light';
 if (
     isset($_SESSION['admin_theme'], $_SESSION['admin_theme_expires_at']) &&
@@ -48,7 +45,6 @@ if (
     if (time() <= $_SESSION['admin_theme_expires_at'] && in_array($sessionTheme, $allowedThemes, true)) {
         $theme = $sessionTheme;
     } else {
-        // মেয়াদ শেষ হলে বা ভুল ভ্যালু হলে session থেকে পরিষ্কার করে দেওয়া
         unset($_SESSION['admin_theme'], $_SESSION['admin_theme_expires_at']);
     }
 }

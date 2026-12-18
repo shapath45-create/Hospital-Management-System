@@ -1,4 +1,14 @@
 <?php
+// Direct access guard: prevent bypassing AdminController.php
+$isDirectViewAccess =
+    (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) ||
+    (basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')) === 'admin.php');
+
+if ($isDirectViewAccess) {
+    header('Location: /Hospital-Management-System/Controllers/AdminController.php');
+    exit;
+}
+
 $allowedThemes = ['light', 'dark'];
 $activeTheme = (isset($theme) && in_array($theme, $allowedThemes, true)) ? $theme : 'light';
 $displayName = (isset($adminName) && is_string($adminName) && trim($adminName) !== '') ? trim($adminName) : 'Admin';

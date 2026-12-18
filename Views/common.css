@@ -1005,3 +1005,26 @@ html[data-theme="dark"] .admin-container form {
     background-color: #1e293b !important;
     color: #f1f5f9 !important;
 }
+/* Add Doctor dark card matching Admin box (keep Save, Reset, Back buttons untouched) */
+html[data-theme="dark"] .doctor-container,
+html[data-theme="dark"] .doctor-container form,
+html[data-theme="dark"] .doctor-container table,
+html[data-theme="dark"] .doctor-container tr,
+html[data-theme="dark"] .doctor-container td {
+    background: #1e293b !important;
+    background-color: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .doctor-container input[type="text"],
+html[data-theme="dark"] .doctor-container input[type="tel"],
+html[data-theme="dark"] .doctor-container select {
+    background: #0f172a !important;
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    border: 1px solid #475569 !important;
+}
+
+html[data-theme="dark"] .doctor-container input::placeholder {
+    color: #94a3b8 !important;
+}
