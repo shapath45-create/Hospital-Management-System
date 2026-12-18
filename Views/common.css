@@ -1028,3 +1028,83 @@ html[data-theme="dark"] .doctor-container select {
 html[data-theme="dark"] .doctor-container input::placeholder {
     color: #94a3b8 !important;
 }
+
+/* Manage Doctors / Appointment Table Theme Contrast Fix */
+.appointment-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    color: #1f2937;
+}
+
+.appointment-table th {
+    background-color: #116466;
+    color: #ffffff;
+}
+
+.appointment-table td {
+    color: #1f2937;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+html[data-theme="dark"] .appointment-table,
+body[data-theme="dark"] .appointment-table {
+    background-color: #16202a;
+    color: #e5e7eb;
+}
+
+html[data-theme="dark"] .appointment-table td,
+body[data-theme="dark"] .appointment-table td {
+    color: #e5e7eb;
+    background-color: #16202a;
+    border-bottom-color: #2a3a4a;
+}
+
+html[data-theme="dark"] .appointment-table tr:nth-child(even) td,
+body[data-theme="dark"] .appointment-table tr:nth-child(even) td {
+    background-color: #1c2834;
+}
+
+html[data-theme="dark"] .search-box,
+body[data-theme="dark"] .search-box {
+    background-color: #16202a;
+    color: #e5e7eb;
+}
+
+html[data-theme="dark"] .search-box input,
+body[data-theme="dark"] .search-box input {
+    background-color: #0f1720;
+    color: #f9fafb;
+    border-color: #374151;
+}
+
+/* Dark-theme polish for Manage Doctors container & search label */
+html[data-theme="dark"] .manage-container,
+body[data-theme="dark"] .manage-container {
+    background-color: #0f1720;
+    color: #e5e7eb;
+    border-color: #243444;
+}
+
+html[data-theme="dark"] .search-box label,
+body[data-theme="dark"] .search-box label {
+    color: #e5e7eb;
+}
+
+html[data-theme="dark"] .search-box input::placeholder,
+body[data-theme="dark"] .search-box input::placeholder {
+    color: #9ca3af;
+}
+
+html[data-theme="dark"] .manage-container,
+body[data-theme="dark"] .manage-container,
+html[data-theme="dark"] .details-container,
+body[data-theme="dark"] .details-container,
+html[data-theme="dark"] .doctor-container,
+body[data-theme="dark"] .doctor-container {
+    background: #0f1720 !important;
+    background-color: #0f1720 !important;
+    color: #e5e7eb !important;
+    border-color: #243444 !important;
+}

@@ -1,10 +1,24 @@
+<?php
+$isDirectViewAccess =
+    (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) ||
+    (basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')) === 'manageDoctors.php');
+
+if ($isDirectViewAccess) {
+    header('Location: /Hospital-Management-System/Controllers/ManageDoctorsController.php');
+    exit;
+}
+
+$allowedThemes = ['light', 'dark'];
+$activeTheme = (isset($theme) && in_array($theme, $allowedThemes, true)) ? $theme : 'light';
+$doctorRows = (isset($doctors) && is_array($doctors)) ? $doctors : [];
+?>
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" data-theme="<?= htmlspecialchars($activeTheme, ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Doctors</title>
-    <link rel="stylesheet" href="common.css">
+    <title><?= htmlspecialchars($pageTitle ?? 'Manage Doctors', ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="stylesheet" href="/Hospital-Management-System/Views/common.css?v=slate2">
 </head>
 <body>
 
@@ -15,8 +29,15 @@
     <div class="manage-container">
         <div class="search-box">
             <label for="doctorSearchInput">Doctor Search:</label>
-            <input type="text" id="doctorSearchInput" placeholder="Enter name, ID, department, or phone..." oninput="searchDoctors()">
+            <input
+                type="text"
+                id="doctorSearchInput"
+                maxlength="60"
+                placeholder="Enter name, ID, department, or phone..."
+                oninput="searchDoctors()"
+            >
             <button type="button" onclick="searchDoctors()">Search</button>
+            <span id="doctorSearchError" class="error-text" aria-live="polite"></span>
         </div>
 
         <div class="table-container">
@@ -31,40 +52,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Dr. Tariq Mahmud</td>
-                        <td>DOC-101</td>
-                        <td>Cardiology</td>
-                        <td>01711-223344</td>
-                        <td><a href="javascript:void(0)" class="remove-btn" onclick="removeDoctorRow(this)">Remove</a></td>
-                    </tr>
-                    <tr>
-                        <td>Dr. Farhana Rahman</td>
-                        <td>DOC-102</td>
-                        <td>Neurology</td>
-                        <td>01819-556677</td>
-                        <td><a href="javascript:void(0)" class="remove-btn" onclick="removeDoctorRow(this)">Remove</a></td>
-                    </tr>
-                    <tr>
-                        <td>Dr. Kamrul Hasan</td>
-                        <td>DOC-103</td>
-                        <td>Orthopedics</td>
-                        <td>01912-889900</td>
-                        <td><a href="javascript:void(0)" class="remove-btn" onclick="removeDoctorRow(this)">Remove</a></td>
-                    </tr>
-                    <tr>
-                        <td>Dr. Nusrat Jahan</td>
-                        <td>DOC-104</td>
-                        <td>Pediatrics</td>
-                        <td>01678-334455</td>
-                        <td><a href="javascript:void(0)" class="remove-btn" onclick="removeDoctorRow(this)">Remove</a></td>
-                    </tr>
+                    <?php foreach ($doctorRows as $row): ?>
+                        <tr>
+                            <td><?= htmlspecialchars((string) ($row['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['department'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['phone'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><a href="javascript:void(0)" class="remove-btn" onclick="removeDoctorRow(this)">Remove</a></td>
+                        </tr>
+                    <?php endforeach; ?>
                 </tbody>
             </table>
             <span id="doctorNoResult" class="error-text"></span>
         </div>
 
-        <a href="admin.php" class="back-btn" aria-label="Back to Admin Panel" title="Back to Admin Panel">
+        <a href="/Hospital-Management-System/Controllers/AdminController.php" class="back-btn" aria-label="Back to Admin Panel" title="Back to Admin Panel">
             Back
         </a>
     </div>
@@ -74,7 +76,7 @@
         <p>All rights reserved</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="/Hospital-Management-System/Views/script.js?v=manage1"></script>
 
 </body>
 </html>

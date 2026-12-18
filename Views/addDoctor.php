@@ -33,7 +33,7 @@ $departments = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle ?? 'Add Doctor', ENT_QUOTES, 'UTF-8') ?></title>
-    <link rel="stylesheet" href="/Hospital-Management-System/Views/common.css?v=black2">
+    <link rel="stylesheet" href="/Hospital-Management-System/Views/common.css?v=slate1">
 </head>
 <body>
     <header class="main-header">
@@ -79,13 +79,15 @@ $departments = [
                     <td><label for="docId">ID:</label></td>
                     <td>
                         <input
-                            type="text"
-                            id="docId"
-                            name="docId"
-                            placeholder="e.g. DOC-101"
-                            value="<?= htmlspecialchars((string) ($oldData['docId'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
-                            required
-                        >
+    type="text"
+    id="docId"
+    name="docId"
+    inputmode="numeric"
+    pattern="\d+"
+    placeholder="e.g. 101"
+    value="<?= htmlspecialchars((string) ($oldData['docId'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+    required
+>
                         <span id="idError" class="error-text"></span>
                     </td>
                 </tr>
@@ -121,7 +123,7 @@ $departments = [
                     <td></td>
                     <td class="btn-group">
                         <input type="submit" class="submit-btn" value="Save">
-                        <input type="reset" class="reset-btn" value="Reset" onclick="resetFormDOM()">
+                      <button type="button" class="reset-btn" id="resetDoctorBtn" onclick="resetAddDoctorForm()">Reset</button>
                     </td>
                 </tr>
             </table>
@@ -137,6 +139,6 @@ $departments = [
         <p>All rights reserved</p>
     </footer>
 
-    <script src="/Hospital-Management-System/Views/script.js"></script>
+   <script src="/Hospital-Management-System/Views/script.js?v=reset1"></script>
 </body>
 </html>

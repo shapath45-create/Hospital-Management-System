@@ -1,10 +1,25 @@
+<?php
+// Direct access guard: prevent bypassing CheckDetailsController.php
+$isDirectViewAccess =
+    (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) ||
+    (basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')) === 'checkDetails.php');
+
+if ($isDirectViewAccess) {
+    header('Location: /Hospital-Management-System/Controllers/CheckDetailsController.php');
+    exit;
+}
+
+$allowedThemes = ['light', 'dark'];
+$activeTheme = (isset($theme) && in_array($theme, $allowedThemes, true)) ? $theme : 'light';
+$patientRows = (isset($patients) && is_array($patients)) ? $patients : [];
+?>
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" data-theme="<?= htmlspecialchars($activeTheme, ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Check Details</title>
-    <link rel="stylesheet" href="common.css">
+    <title><?= htmlspecialchars($pageTitle ?? 'Check Details', ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="stylesheet" href="/Hospital-Management-System/Views/common.css?v=slate4">
 </head>
 <body>
 
@@ -15,8 +30,16 @@
     <div class="details-container">
         <form class="search-box" action="#" method="get" onsubmit="return searchPatientDetails(event)">
             <label for="patientId">Patient ID:</label>
-            <input type="text" id="patientId" name="patientId" placeholder="Enter Patient ID (e.g., PAT-301)" oninput="searchPatientDetails()">
+            <input
+                type="text"
+                id="patientId"
+                name="patientId"
+                maxlength="60"
+                placeholder="Enter Patient ID (e.g., PAT-301)"
+                oninput="searchPatientDetails()"
+            >
             <button type="submit" class="submit-btn">Search</button>
+            <span id="patientSearchError" class="error-text" aria-live="polite"></span>
         </form>
 
         <div class="table-container">
@@ -33,48 +56,23 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>PAT-301</td>
-                        <td>Rafiqul Islam</td>
-                        <td>42</td>
-                        <td>Male</td>
-                        <td>01711-908070</td>
-                        <td>Chest Pain</td>
-                        <td>DOC-101</td>
-                    </tr>
-                    <tr>
-                        <td>PAT-302</td>
-                        <td>Sadia Afrin</td>
-                        <td>29</td>
-                        <td>Female</td>
-                        <td>01817-654321</td>
-                        <td>Migraine</td>
-                        <td>DOC-102</td>
-                    </tr>
-                    <tr>
-                        <td>PAT-303</td>
-                        <td>Mahmudul Hasan</td>
-                        <td>54</td>
-                        <td>Male</td>
-                        <td>01913-246810</td>
-                        <td>Knee Fracture</td>
-                        <td>DOC-103</td>
-                    </tr>
-                    <tr>
-                        <td>PAT-304</td>
-                        <td>Afsana Mim</td>
-                        <td>8</td>
-                        <td>Female</td>
-                        <td>01675-135790</td>
-                        <td>Viral Fever</td>
-                        <td>DOC-104</td>
-                    </tr>
+                    <?php foreach ($patientRows as $row): ?>
+                        <tr>
+                            <td><?= htmlspecialchars((string) ($row['id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['age'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['gender'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['phone'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['condition'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['doctorId'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                        </tr>
+                    <?php endforeach; ?>
                 </tbody>
             </table>
             <span id="patientNoResult" class="error-text"></span>
         </div>
 
-        <a href="admin.php" class="back-btn" aria-label="Back to Admin Panel" title="Back to Admin Panel">
+        <a href="/Hospital-Management-System/Controllers/AdminController.php" class="back-btn" aria-label="Back to Admin Panel" title="Back to Admin Panel">
             Back
         </a>
     </div>
@@ -84,7 +82,7 @@
         <p>All rights reserved</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="/Hospital-Management-System/Views/script.js?v=manage2"></script>
 
 </body>
 </html>

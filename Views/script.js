@@ -1055,3 +1055,390 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
+//addDoctor://
+
+function resetAddDoctorForm() {
+    const form = document.querySelector('.doctor-container form');
+    const baseUrl = window.location.pathname;
+    const clearUrl = `${baseUrl}?draft_action=clear`;
+
+    if (form) {
+        form.reset();
+    }
+
+    ['docName', 'docId', 'phone'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+
+    const deptEl = document.getElementById('department');
+    if (deptEl) deptEl.selectedIndex = 0;
+
+    document.querySelectorAll('.doctor-container .error-text').forEach((el) => {
+        el.textContent = '';
+    });
+
+    const notice = document.querySelector('.validation-notice');
+    if (notice) notice.remove();
+
+    fetch(clearUrl, {
+        method: 'POST',
+        cache: 'no-store',
+        keepalive: true
+    }).finally(() => {
+        window.location.replace(baseUrl);
+    });
+}
+
+(function () {
+    const docNameEl = document.getElementById('docName');
+    const docIdEl = document.getElementById('docId');
+    const deptEl = document.getElementById('department');
+    if (!docNameEl || !docIdEl || !deptEl) return;
+
+    const form = docNameEl.closest('form');
+    if (!form) return;
+
+    const baseUrl = window.location.pathname;
+    const draftSaveUrl = `${baseUrl}?draft_action=save`;
+
+    let isSubmittingSave = false;
+    let isResetting = false;
+    let debounceTimer = null;
+
+    function readFields() {
+        return {
+            docName: docNameEl.value ?? '',
+            docId: docIdEl.value ?? '',
+            department: deptEl.value ?? '',
+            phone: document.getElementById('phone')?.value ?? ''
+        };
+    }
+
+    function sendDraftSave(useBeacon) {
+        if (isSubmittingSave || isResetting) return;
+        const body = JSON.stringify(readFields());
+
+        if (useBeacon && navigator.sendBeacon) {
+            const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+            navigator.sendBeacon(draftSaveUrl, blob);
+            return;
+        }
+
+        fetch(draftSaveUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body,
+            keepalive: true
+        }).catch(() => {});
+    }
+
+    function scheduleAutoSave() {
+        if (isSubmittingSave || isResetting) return;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => sendDraftSave(false), 300);
+    }
+
+    ['input', 'change'].forEach((evt) => {
+        form.addEventListener(evt, scheduleAutoSave);
+    });
+
+    form.addEventListener('submit', () => {
+        isSubmittingSave = true;
+        clearTimeout(debounceTimer);
+    });
+
+    window.addEventListener('pagehide', () => sendDraftSave(true));
+
+    const resetBtn = document.getElementById('resetDoctorBtn');
+    if (resetBtn && !resetBtn.hasAttribute('onclick')) {
+        resetBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            isResetting = true;
+            clearTimeout(debounceTimer);
+            resetAddDoctorForm();
+        });
+    }
+})();
+//addReceptionist:
+
+function resetAddReceptionistForm() {
+    const form = document.querySelector('.doctor-container form');
+    const baseUrl = window.location.pathname;
+    const clearUrl = `${baseUrl}?draft_action=clear`;
+
+    if (form) {
+        form.reset();
+    }
+
+    ['recName', 'recId', 'phone'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+
+    const shiftEl = document.getElementById('shift');
+    if (shiftEl) shiftEl.selectedIndex = 0;
+
+    document.querySelectorAll('.doctor-container .error-text').forEach((el) => {
+        el.textContent = '';
+    });
+
+    const notice = document.querySelector('.validation-notice');
+    if (notice) notice.remove();
+
+    fetch(clearUrl, {
+        method: 'POST',
+        cache: 'no-store',
+        keepalive: true
+    }).finally(() => {
+        window.location.replace(baseUrl);
+    });
+}
+
+(function () {
+    const recNameEl = document.getElementById('recName');
+    const recIdEl = document.getElementById('recId');
+    const shiftEl = document.getElementById('shift');
+    if (!recNameEl || !recIdEl || !shiftEl) return;
+
+    const form = recNameEl.closest('form');
+    if (!form) return;
+
+    const baseUrl = window.location.pathname;
+    const draftSaveUrl = `${baseUrl}?draft_action=save`;
+
+    let isSubmittingSave = false;
+    let debounceTimer = null;
+
+    function readFields() {
+        return {
+            recName: document.getElementById('recName')?.value ?? '',
+            recId: document.getElementById('recId')?.value ?? '',
+            phone: document.getElementById('phone')?.value ?? '',
+            shift: document.getElementById('shift')?.value ?? ''
+        };
+    }
+
+    function sendDraftSave(useBeacon) {
+        if (isSubmittingSave) return;
+        const body = JSON.stringify(readFields());
+
+        if (useBeacon && navigator.sendBeacon) {
+            const blob = new Blob([body], { type: 'application/json' });
+            navigator.sendBeacon(draftSaveUrl, blob);
+            return;
+        }
+
+        fetch(draftSaveUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body,
+            keepalive: true
+        }).catch(() => {});
+    }
+
+    function scheduleAutoSave() {
+        if (isSubmittingSave) return;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => sendDraftSave(false), 300);
+    }
+
+    ['input', 'change'].forEach((evt) => {
+        form.addEventListener(evt, scheduleAutoSave);
+    });
+
+    form.addEventListener('submit', () => {
+        isSubmittingSave = true;
+        clearTimeout(debounceTimer);
+    });
+
+    window.addEventListener('pagehide', () => sendDraftSave(true));
+})();
+
+(function () {
+    function clearFormFields(fieldIds, selectId) {
+        const container = document.querySelector('.doctor-container');
+        const form = container ? container.querySelector('form') : null;
+        if (form) {
+            form.reset();
+        }
+
+        fieldIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+        });
+
+        if (selectId) {
+            const selectEl = document.getElementById(selectId);
+            if (selectEl) selectEl.selectedIndex = 0;
+        }
+
+        if (container) {
+            container.querySelectorAll('.error-text').forEach((el) => {
+                el.textContent = '';
+            });
+        }
+
+        const notice = document.querySelector('.validation-notice');
+        if (notice) notice.remove();
+    }
+
+    function clearDraftAndReload(clearFlagName) {
+        const baseUrl = window.location.pathname;
+        const clearUrl = `${baseUrl}?draft_action=clear`;
+
+        window[clearFlagName] = true;
+
+        fetch(clearUrl, {
+            method: 'POST',
+            cache: 'no-store',
+            keepalive: true
+        }).finally(() => {
+            window.location.replace(baseUrl);
+        });
+    }
+
+    window.resetAddDoctorForm = function () {
+        clearFormFields(['docName', 'docId', 'phone'], 'department');
+        clearDraftAndReload('__doctorResetting');
+    };
+
+    window.resetAddReceptionistForm = function () {
+        clearFormFields(['recName', 'recId', 'phone'], 'shift');
+        clearDraftAndReload('__receptionistResetting');
+    };
+
+    function initDraftForm(config) {
+        const requiredEls = config.requiredIds.map((id) => document.getElementById(id));
+        if (requiredEls.some((el) => !el)) return;
+
+        const form = requiredEls[0].closest('form');
+        if (!form) return;
+
+        const baseUrl = window.location.pathname;
+        const draftSaveUrl = `${baseUrl}?draft_action=save`;
+
+        let isSubmittingSave = false;
+        let debounceTimer = null;
+
+        function isResetting() {
+            return Boolean(window[config.resetFlagName]);
+        }
+
+        function readPayload() {
+            const payload = {};
+            config.fieldIds.forEach((id) => {
+                payload[id] = document.getElementById(id)?.value ?? '';
+            });
+            return payload;
+        }
+
+        function sendDraftSave(useBeacon) {
+            if (isSubmittingSave || isResetting()) return;
+            const body = JSON.stringify(readPayload());
+
+            if (useBeacon && navigator.sendBeacon) {
+                const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+                navigator.sendBeacon(draftSaveUrl, blob);
+                return;
+            }
+
+            fetch(draftSaveUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body,
+                keepalive: true
+            }).catch(() => {});
+        }
+
+        function scheduleAutoSave() {
+            if (isSubmittingSave || isResetting()) return;
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => sendDraftSave(false), 300);
+        }
+
+        ['input', 'change'].forEach((evt) => {
+            form.addEventListener(evt, scheduleAutoSave);
+        });
+
+        form.addEventListener('submit', () => {
+            isSubmittingSave = true;
+            clearTimeout(debounceTimer);
+        });
+
+        window.addEventListener('pagehide', () => sendDraftSave(true));
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                sendDraftSave(true);
+            }
+        });
+    }
+
+    initDraftForm({
+        requiredIds: ['docName', 'docId', 'department'],
+        fieldIds: ['docName', 'docId', 'department', 'phone'],
+        resetFlagName: '__doctorResetting'
+    });
+
+    initDraftForm({
+        requiredIds: ['recName', 'recId', 'shift'],
+        fieldIds: ['recName', 'recId', 'phone', 'shift'],
+        resetFlagName: '__receptionistResetting'
+    });
+})();
+
+function validateAndNormalizeDoctorSearch(rawValue) {
+    const cleaned = String(rawValue ?? '').replace(/\s+/g, ' ').trim();
+
+    if (cleaned.length > 60) {
+        return { valid: false, query: '', message: 'Search query must be 60 characters or fewer.' };
+    }
+
+    if (/[<>`"'\\]/.test(cleaned)) {
+        return { valid: false, query: '', message: 'Special characters (<, >, ", \', `, \\) are not allowed.' };
+    }
+
+    if (cleaned !== '' && !/^[A-Za-z0-9.\-\s+]+$/.test(cleaned)) {
+        return { valid: false, query: '', message: 'Use only letters, numbers, spaces, dots, hyphens, or +.' };
+    }
+
+    return { valid: true, query: cleaned.toLowerCase(), message: '' };
+}
+
+function searchDoctors() {
+    const input = document.getElementById('doctorSearchInput');
+    const errorEl = document.getElementById('doctorSearchError');
+    const noResultEl = document.getElementById('doctorNoResult');
+    const rows = document.querySelectorAll('.appointment-table tbody tr');
+
+    if (!input || !rows.length) return;
+
+    const result = validateAndNormalizeDoctorSearch(input.value);
+
+    if (errorEl) {
+        errorEl.textContent = result.message;
+    }
+
+    if (!result.valid) {
+        rows.forEach((row) => {
+            row.style.display = 'none';
+        });
+        if (noResultEl) noResultEl.textContent = '';
+        return;
+    }
+
+    let visibleCount = 0;
+    rows.forEach((row) => {
+        const text = row.textContent.toLowerCase();
+        const match = result.query === '' || text.includes(result.query);
+        row.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+    });
+
+    if (noResultEl) {
+        noResultEl.textContent = (result.query !== '' && visibleCount === 0)
+            ? 'No matching doctor found.'
+            : '';
+    }
+}

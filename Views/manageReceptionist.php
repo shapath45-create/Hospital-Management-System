@@ -1,10 +1,24 @@
+<?php
+$isDirectViewAccess =
+    (isset($_SERVER['SCRIPT_FILENAME']) && realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) ||
+    (basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')) === 'manageReceptionist.php');
+
+if ($isDirectViewAccess) {
+    header('Location: /Hospital-Management-System/Controllers/ManageReceptionistController.php');
+    exit;
+}
+
+$allowedThemes = ['light', 'dark'];
+$activeTheme = (isset($theme) && in_array($theme, $allowedThemes, true)) ? $theme : 'light';
+$receptionistRows = (isset($receptionists) && is_array($receptionists)) ? $receptionists : [];
+?>
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" data-theme="<?= htmlspecialchars($activeTheme, ENT_QUOTES, 'UTF-8') ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Receptionist</title>
-    <link rel="stylesheet" href="common.css">
+    <title><?= htmlspecialchars($pageTitle ?? 'Manage Receptionist', ENT_QUOTES, 'UTF-8') ?></title>
+    <link rel="stylesheet" href="/Hospital-Management-System/Views/common.css?v=slate3">
 </head>
 <body>
 
@@ -15,8 +29,15 @@
     <div class="manage-container">
         <div class="search-box">
             <label for="receptionistSearchInput">Receptionist Search:</label>
-            <input type="text" id="receptionistSearchInput" placeholder="Enter name, ID, shift, or phone..." oninput="searchReceptionists()">
+            <input
+                type="text"
+                id="receptionistSearchInput"
+                maxlength="60"
+                placeholder="Enter name, ID, shift, or phone..."
+                oninput="searchReceptionists()"
+            >
             <button type="button" onclick="searchReceptionists()">Search</button>
+            <span id="receptionistSearchError" class="error-text" aria-live="polite"></span>
         </div>
 
         <div class="table-container">
@@ -31,33 +52,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Tanvir Ahmed</td>
-                        <td>REC-201</td>
-                        <td>Morning (8:00 AM - 4:00 PM)</td>
-                        <td>01715-112233</td>
-                        <td><a href="javascript:void(0)" class="remove-btn" onclick="removeReceptionistRow(this)">Remove</a></td>
-                    </tr>
-                    <tr>
-                        <td>Maliha Karim</td>
-                        <td>REC-202</td>
-                        <td>Evening (4:00 PM - 12:00 AM)</td>
-                        <td>01818-445566</td>
-                        <td><a href="javascript:void(0)" class="remove-btn" onclick="removeReceptionistRow(this)">Remove</a></td>
-                    </tr>
-                    <tr>
-                        <td>Sajibul Islam</td>
-                        <td>REC-203</td>
-                        <td>Night (12:00 AM - 8:00 AM)</td>
-                        <td>01914-778899</td>
-                        <td><a href="javascript:void(0)" class="remove-btn" onclick="removeReceptionistRow(this)">Remove</a></td>
-                    </tr>
+                    <?php foreach ($receptionistRows as $row): ?>
+                        <tr>
+                            <td><?= htmlspecialchars((string) ($row['name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['id'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['shift'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= htmlspecialchars((string) ($row['phone'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><a href="javascript:void(0)" class="remove-btn" onclick="removeReceptionistRow(this)">Remove</a></td>
+                        </tr>
+                    <?php endforeach; ?>
                 </tbody>
             </table>
             <span id="receptionistNoResult" class="error-text"></span>
         </div>
 
-        <a href="admin.php" class="back-btn" aria-label="Back to Admin Panel" title="Back to Admin Panel">
+        <a href="/Hospital-Management-System/Controllers/AdminController.php" class="back-btn" aria-label="Back to Admin Panel" title="Back to Admin Panel">
             Back
         </a>
     </div>
@@ -67,7 +76,7 @@
         <p>All rights reserved</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="/Hospital-Management-System/Views/script.js?v=manage1"></script>
 
 </body>
 </html>
