@@ -45,10 +45,10 @@
             </form>
 
             <p>Don't have an account?
-                <a href="register.html">Register Here</a>
+                <a href="register.php">Register Here</a>
             </p>
 
-            <p><a href="index.html">Back to Dashboard</a></p>
+            <p><a href="index.php">Back to Dashboard</a></p>
 
         </div>
     </div>

@@ -12,7 +12,7 @@
     </header>
 
     <div class="doctor-container">
-        <form action="admin.html" method="get" onsubmit="return validateDoctorForm()">
+        <form action="admin.php" method="get" onsubmit="return validateDoctorForm()">
             <table class="form-table">
                 <tr>
                     <td><label for="docName">Name:</label></td>
@@ -60,7 +60,7 @@
             </table>
         </form>
 
-        <a href="admin.html" class="back-btn" aria-label="Back to Admin Panel" title="Back to Admin Panel">
+        <a href="admin.php" class="back-btn" aria-label="Back to Admin Panel" title="Back to Admin Panel">
             Back
         </a>
     </div>

@@ -74,7 +74,7 @@
             <span id="patientNoResult" class="error-text"></span>
         </div>
 
-        <a href="admin.html" class="back-btn" aria-label="Back to Admin Panel" title="Back to Admin Panel">
+        <a href="admin.php" class="back-btn" aria-label="Back to Admin Panel" title="Back to Admin Panel">
             Back
         </a>
     </div>

@@ -626,18 +626,7 @@ function searchPatientDoctors() {
 
     let found = 0;
 
-    for (let i = 1; i < rows.length; i++) {
-
-        const doctorName = rows[i].getElementsByTagName("td")[0].textContent.toLowerCase();
-        const specialization = rows[i].getElementsByTagName("td")[1].textContent.toLowerCase();
-
-        if (doctorName.includes(input) || specialization.includes(input)) {
-            rows[i].style.display = "";
-            found++;
-        } else {
-            rows[i].style.display = "none";
-        }
-    }
+    
 
     if (found === 0) {
         noDoctorFound.style.display = "block";
