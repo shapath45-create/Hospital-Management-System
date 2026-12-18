@@ -790,3 +790,268 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Helper Function: DOM Manipulation-এর মাধ্যমে ফর্মের নিচে মেসেজ ও রেজাল্ট বক্স তৈরি
+    function showFeedback(form, message, isSuccess = true) {
+        let feedbackBox = form.querySelector(".js-feedback-box");
+        if (!feedbackBox) {
+            feedbackBox = document.createElement("div");
+            feedbackBox.className = "js-feedback-box";
+            feedbackBox.style.marginTop = "15px";
+            feedbackBox.style.padding = "12px";
+            feedbackBox.style.borderRadius = "6px";
+            feedbackBox.style.fontWeight = "bold";
+            feedbackBox.style.textAlign = "center";
+            form.appendChild(feedbackBox);
+        }
+
+        feedbackBox.style.backgroundColor = isSuccess ? "#d4edda" : "#f8d7da";
+        feedbackBox.style.color = isSuccess ? "#155724" : "#721c24";
+        feedbackBox.style.border = isSuccess ? "1px solid #c3e6cb" : "1px solid #f5c6cb";
+        feedbackBox.innerHTML = message;
+    }
+
+    // Patient ID ভ্যালিডেশন ফাংশন (ফরম্যাট: PT-101)
+    function isValidPatientID(id) {
+        const pattern = /^PT-\d{3,}$/i;
+        return pattern.test(id.trim());
+    }
+
+    const pageTitle = document.title;
+
+    // ==========================================
+    // 1. DASHBOARD PAGE (dash.html) - DOM Manipulation
+    // ==========================================
+    if (pageTitle.includes("Doctor Dashboard")) {
+        const welcomeText = document.querySelector(".welcome-text");
+        if (welcomeText) {
+            const hour = new Date().getHours();
+            let greeting = "Good Evening";
+            if (hour < 12) greeting = "Good Morning";
+            else if (hour < 18) greeting = "Good Afternoon";
+
+            const dateStr = new Date().toLocaleDateString("en-US", {
+                weekday: "long", year: "numeric", month: "short", day: "numeric"
+            });
+
+            welcomeText.innerHTML = `${greeting}, <strong>Dr. Asif Khandaker</strong>! <br><small>Today is ${dateStr}</small>`;
+        }
+    }
+
+    // ==========================================
+    // 2. CHECK APPOINTMENTS PAGE (app.html)
+    // ==========================================
+    if (pageTitle.includes("Check Appointments")) {
+        const form = document.querySelector("form");
+        const dateInput = document.getElementById("appointment_date");
+
+        // আজকের আগের তারিখ সিলেক্ট করা বন্ধ করা (DOM Attribute Manipulation)
+        const today = new Date().toISOString().split("T")[0];
+        if (dateInput) dateInput.setAttribute("min", today);
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault(); // পেজ রিলোড বন্ধ করবে
+
+            const patientId = document.getElementById("patient_id").value.trim().toUpperCase();
+            const appDate = dateInput.value;
+            const appTime = document.getElementById("appointment_time").value;
+
+            // Validation
+            if (!isValidPatientID(patientId)) {
+                showFeedback(form, "❌ Invalid Patient ID! Use format like 'PT-101'.", false);
+                return;
+            }
+            if (appDate < today) {
+                showFeedback(form, "❌ Appointment date cannot be in the past!", false);
+                return;
+            }
+
+            // DOM Manipulation: অ্যাপয়েন্টমেন্ট কনফার্মেশন কার্ড দেখানো
+            showFeedback(
+                form,
+                `✅ Appointment Confirmed!<br>Patient: <strong>${patientId}</strong> | Date: ${appDate} | Time: ${appTime}`,
+                true
+            );
+        });
+    }
+
+    // ==========================================
+    // 3. PRESCRIBE MEDICINE PAGE (Prescribe.html)
+    // ==========================================
+    if (pageTitle.includes("Prescribe Medicine")) {
+        const form = document.querySelector("form");
+
+        // DOM Manipulation: প্রেসক্রিপশন লিস্ট দেখানোর জন্য নিচে একটি কন্টেইনার তৈরি
+        const listContainer = document.createElement("div");
+        listContainer.style.marginTop = "20px";
+        listContainer.innerHTML = "<h3>Recent Prescriptions (Session)</h3><ul id='rx_list' style='list-style:none; padding:0;'></ul>";
+        form.parentNode.insertBefore(listContainer, form.nextSibling);
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const patientId = document.getElementById("patient_id").value.trim().toUpperCase();
+            const medicine = document.getElementById("medicine").value.trim();
+            const diagnosis = document.getElementById("diagnosis").value.trim();
+
+            // Validation
+            if (!isValidPatientID(patientId)) {
+                showFeedback(form, "❌ Invalid Patient ID! Example: PT-101", false);
+                return;
+            }
+            if (medicine.length < 3) {
+                showFeedback(form, "❌ Please enter a valid medicine name (min 3 characters).", false);
+                return;
+            }
+            if (diagnosis.length < 5) {
+                showFeedback(form, "❌ Diagnosis details are too short.", false);
+                return;
+            }
+
+            showFeedback(form, `✅ Prescription saved for ${patientId}!`, true);
+
+            // DOM Manipulation: নতুন প্রেসক্রিপশন লিস্টে যোগ করা
+            const rxList = document.getElementById("rx_list");
+            const li = document.createElement("li");
+            li.style.background = "#f1f8ff";
+            li.style.border = "1px solid #cce5ff";
+            li.style.padding = "10px";
+            li.style.marginBottom = "8px";
+            li.style.borderRadius = "5px";
+            li.innerHTML = `<strong>${patientId}</strong> — 💊 <em>${medicine}</em> <br> <small>Diagnosis: ${diagnosis}</small>`;
+            rxList.prepend(li);
+
+            form.reset();
+        });
+    }
+
+    // ==========================================
+    // 4. CHECK PATIENT REPORTS (history.html)
+    // ==========================================
+    if (pageTitle.includes("Check Patient Reports")) {
+        const forms = document.querySelectorAll("form");
+        const reviewForm = forms[1]; // দ্বিতীয় ফর্মটি হলো Doctor Review Note
+        const idInput = document.getElementById("review_patient_id");
+        const nameInput = document.getElementById("review_patient_name");
+
+        // ডামি ডাটাবেস (Auto-fill করার জন্য)
+        const patientsDB = {
+            "PT-101": "Nadia Islam",
+            "PT-102": "Tariq Mahmud",
+            "PT-103": "Rohan Chowdhury",
+            "PT-104": "Farhana Akter",
+            "PT-105": "Mahmudul Hasan"
+        };
+
+        // DOM Manipulation: Patient ID টাইপ করলে অটোমেটিক নাম বসে যাবে
+        idInput.addEventListener("input", () => {
+            const val = idInput.value.trim().toUpperCase();
+            if (patientsDB[val]) {
+                nameInput.value = patientsDB[val];
+            }
+        });
+
+        reviewForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const pId = idInput.value.trim().toUpperCase();
+            const pName = nameInput.value.trim();
+            const statusSelect = document.getElementById("review_status");
+            const statusText = statusSelect.options[statusSelect.selectedIndex].text;
+            const statusVal = statusSelect.value;
+            const remark = document.getElementById("doctor_remark").value.trim();
+
+            // Validation
+            if (!isValidPatientID(pId)) {
+                showFeedback(reviewForm, "❌ Invalid Patient ID! Format: PT-101", false);
+                return;
+            }
+            if (remark.length < 5) {
+                showFeedback(reviewForm, "❌ Please write a meaningful clinical remark.", false);
+                return;
+            }
+
+            // DOM Manipulation: সরাসরি উপরের রিপোর্ট টেবিলে নতুন রো (Row) যোগ করা
+            const tableBody = document.querySelector("table tbody");
+            const newRow = document.createElement("tr");
+
+            // Critical হলে রো-এর রঙ লালচে হবে
+            if (statusVal === "critical") {
+                newRow.style.backgroundColor = "#ffe6e6";
+                newRow.style.fontWeight = "bold";
+            }
+
+            const today = new Date().toISOString().split("T")[0];
+            newRow.innerHTML = `
+                <td>${pId}</td>
+                <td>${pName}</td>
+                <td>N/A</td>
+                <td>Doctor Review (${today})</td>
+                <td><strong>[${statusText}]</strong> ${remark}</td>
+            `;
+            tableBody.appendChild(newRow);
+
+            showFeedback(reviewForm, `✅ Review added to the report table for ${pName}!`, true);
+            reviewForm.reset();
+        });
+    }
+
+    // ==========================================
+    // 5. INTAKE & VITALS ENTRY (vitals.html)
+    // ==========================================
+    if (pageTitle.includes("Intake & Vitals Entry")) {
+        const form = document.querySelector("form");
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const pId = document.getElementById("patient_id").value.trim().toUpperCase();
+            const bp = document.getElementById("blood_pressure").value.trim();
+            const hr = parseInt(document.getElementById("heart_rate").value);
+            const temp = parseFloat(document.getElementById("temperature").value);
+            const spo2 = parseInt(document.getElementById("spo2").value);
+            const intake = parseInt(document.getElementById("fluid_intake").value) || 0;
+            const output = parseInt(document.getElementById("fluid_output").value) || 0;
+
+            // Validation
+            if (!isValidPatientID(pId)) {
+                showFeedback(form, "❌ Invalid Patient ID! Use format like PT-101.", false);
+                return;
+            }
+            if (!/^\d{2,3}\/\d{2,3}$/.test(bp)) {
+                showFeedback(form, "❌ Invalid Blood Pressure! Use format like 120/80.", false);
+                return;
+            }
+            if (hr < 30 || hr > 220) {
+                showFeedback(form, "❌ Heart Rate must be between 30 and 220 bpm.", false);
+                return;
+            }
+            if (temp < 90 || temp > 110) {
+                showFeedback(form, "❌ Temperature must be between 90°F and 110°F.", false);
+                return;
+            }
+            if (spo2 < 50 || spo2 > 100) {
+                showFeedback(form, "❌ Oxygen Saturation (SpO2) must be between 50% and 100%.", false);
+                return;
+            }
+
+            // DOM Manipulation: ফ্লুইড ব্যালেন্স ক্যালকুলেশন ও অ্যাবনরমাল অ্যালার্ট
+            const fluidBalance = intake - output;
+            let alerts = [];
+            if (spo2 < 95) alerts.push("⚠️ Low SpO2");
+            if (temp > 100.4) alerts.push("⚠️ Fever Detected");
+            if (hr > 100 || hr < 60) alerts.push("⚠️ Abnormal Heart Rate");
+
+            const alertMsg = alerts.length > 0 ? `<br><span style="color:#b30000;">Alerts: ${alerts.join(", ")}</span>` : "<br>All vitals within normal range.";
+
+            showFeedback(
+                form,
+                `✅ Vitals Recorded for <strong>${pId}</strong>!<br>Net Fluid Balance: <strong>${fluidBalance} mL</strong> ${alertMsg}`,
+                true
+            );
+        });
+    }
+});
