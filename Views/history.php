@@ -7,8 +7,8 @@
 
 <title>Check Patient Reports</title>
 
-<link rel="stylesheet" href="common.css">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="assets/common.css">
+    <script src="assets/script.js" defer></script>
 </head>
 
 <body class="doctor-dashboard-page">
