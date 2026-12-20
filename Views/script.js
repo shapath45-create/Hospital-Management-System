@@ -1386,6 +1386,21 @@ function resetAddReceptionistForm() {
         fieldIds: ['recName', 'recId', 'phone', 'shift'],
         resetFlagName: '__receptionistResetting'
     });
+
+window.resetAddDeptForm = function () {
+        clearFormFields(['deptName', 'deptCode', 'deptHead'], null);
+        clearDraftAndReload('__deptResetting');
+    };
+
+    window.resetDepartmentFormDOM = window.resetAddDeptForm;
+
+    initDraftForm({
+        requiredIds: ['deptName', 'deptCode', 'deptHead'],
+        fieldIds: ['deptName', 'deptCode', 'deptHead'],
+        resetFlagName: '__deptResetting'
+    });
+
+
 })();
 
 function validateAndNormalizeDoctorSearch(rawValue) {
@@ -1442,3 +1457,197 @@ function searchDoctors() {
             : '';
     }
 }
+
+window.resetAddDeptForm = function () {
+    window.__deptResetting = true;
+
+    const form = document.querySelector('.doctor-container form');
+    if (form) {
+        form.reset();
+    }
+
+    ['deptName', 'deptCode', 'deptHead'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+
+    document.querySelectorAll('.doctor-container .error-text').forEach((el) => {
+        el.textContent = '';
+    });
+
+    const notice = document.querySelector('.validation-notice');
+    if (notice) notice.remove();
+
+    document.cookie = 'add_dept_draft=; Max-Age=0; path=/; SameSite=Lax';
+    document.cookie = 'add_dept_draft=; Max-Age=0; path=/Hospital-Management-System/; SameSite=Lax';
+
+    const baseUrl = window.location.pathname;
+    const clearUrl = `${baseUrl}?draft_action=clear`;
+
+    fetch(clearUrl, {
+        method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        keepalive: true
+    }).finally(() => {
+        window.location.replace(baseUrl);
+    });
+};
+
+(function () {
+    const nameEl = document.getElementById('deptName');
+    const codeEl = document.getElementById('deptCode');
+    const headEl = document.getElementById('deptHead');
+    if (!nameEl || !codeEl || !headEl) return;
+
+    const form = nameEl.closest('form');
+    if (!form) return;
+
+    const baseUrl = window.location.pathname;
+    const draftSaveUrl = `${baseUrl}?draft_action=save`;
+
+    let isSubmittingSave = false;
+    let debounceTimer = null;
+
+    function sendDraftSave(useBeacon) {
+        if (isSubmittingSave || window.__deptResetting) return;
+        const body = JSON.stringify({
+            deptName: nameEl.value ?? '',
+            deptCode: codeEl.value ?? '',
+            deptHead: headEl.value ?? ''
+        });
+
+        if (useBeacon && navigator.sendBeacon) {
+            const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+            navigator.sendBeacon(draftSaveUrl, blob);
+            return;
+        }
+
+        fetch(draftSaveUrl, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body,
+            keepalive: true
+        }).catch(() => {});
+    }
+
+    function scheduleAutoSave() {
+        if (isSubmittingSave || window.__deptResetting) return;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => sendDraftSave(false), 300);
+    }
+
+    ['input', 'change'].forEach((evt) => {
+        form.addEventListener(evt, scheduleAutoSave);
+    });
+
+    form.addEventListener('submit', () => {
+        isSubmittingSave = true;
+        clearTimeout(debounceTimer);
+    });
+
+    window.addEventListener('pagehide', () => sendDraftSave(true));
+})();
+
+window.resetDepartmentFormDOM = window.resetAddDeptForm;
+
+//addWard//
+
+window.resetAddWardForm = function () {
+    window.__wardResetting = true;
+
+    const form = document.querySelector('.doctor-container form');
+    if (form) {
+        form.reset();
+    }
+
+    ['wardName', 'wardCode', 'totalBeds'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+
+    document.querySelectorAll('.doctor-container .error-text').forEach((el) => {
+        el.textContent = '';
+    });
+
+    const notice = document.querySelector('.validation-notice');
+    if (notice) notice.remove();
+
+    const cookieClear = 'add_ward_draft=; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+    document.cookie = `${cookieClear}; path=/`;
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    if (parts.length >= 1) {
+        document.cookie = `${cookieClear}; path=/${parts[0]}/`;
+    }
+
+    const baseUrl = window.location.pathname;
+    const clearUrl = `${baseUrl}?draft_action=clear`;
+
+    fetch(clearUrl, {
+        method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        keepalive: true
+    }).finally(() => {
+        window.location.replace(baseUrl);
+    });
+};
+
+window.resetWardFormDOM = window.resetAddWardForm;
+
+(function () {
+    const nameEl = document.getElementById('wardName');
+    const codeEl = document.getElementById('wardCode');
+    const bedsEl = document.getElementById('totalBeds');
+    if (!nameEl || !codeEl || !bedsEl) return;
+
+    const form = nameEl.closest('form');
+    if (!form) return;
+
+    const baseUrl = window.location.pathname;
+    const draftSaveUrl = `${baseUrl}?draft_action=save`;
+
+    let isSubmittingSave = false;
+    let debounceTimer = null;
+
+    function sendDraftSave(useBeacon) {
+        if (isSubmittingSave || window.__wardResetting) return;
+        const body = JSON.stringify({
+            wardName: nameEl.value ?? '',
+            wardCode: codeEl.value ?? '',
+            totalBeds: bedsEl.value ?? ''
+        });
+
+        if (useBeacon && navigator.sendBeacon) {
+            const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+            navigator.sendBeacon(draftSaveUrl, blob);
+            return;
+        }
+
+        fetch(draftSaveUrl, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body,
+            keepalive: true
+        }).catch(() => {});
+    }
+
+    function scheduleAutoSave() {
+        if (isSubmittingSave || window.__wardResetting) return;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => sendDraftSave(false), 300);
+    }
+
+    ['input', 'change'].forEach((evt) => {
+        form.addEventListener(evt, scheduleAutoSave);
+    });
+
+    form.addEventListener('submit', () => {
+        isSubmittingSave = true;
+        clearTimeout(debounceTimer);
+    });
+
+    window.addEventListener('pagehide', () => sendDraftSave(true));
+})();
