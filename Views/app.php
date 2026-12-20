@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Check Appointments</title>
 
-    <link rel="stylesheet" href="../assets/common.css">
-    <script src="../assets/script.js" defer></script>
+    <link rel="stylesheet" href="../Views/common.css">
+    <script src="../Views/script.js" defer></script>
 
     <style>
         .error-message {
