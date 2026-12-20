@@ -22,10 +22,10 @@
         <p class="welcome-text">Welcome, Doctor! Manage your patients and medical activities.</p>
 
         <div class="dashboard-buttons">
-            <button type="button" onclick="window.location.href='app.html'">Check Appointments</button>
-            <button type="button" onclick="window.location.href='prescribe.html'">Prescribe Medicine</button>
-            <button type="button" onclick="window.location.href='history.html'">Check Treatment History</button>
-            <button type="button" onclick="window.location.href='vitals.html'">Intake & Vitals</button>
+            <button type="button" onclick="window.location.href='views/app.php'">Check Appointments</button>
+            <button type="button" onclick="window.location.href='views/prescribe.php'">Prescribe Medicine</button>
+            <button type="button" onclick="window.location.href='views/history.php'">Check Treatment History</button>
+            <button type="button" onclick="window.location.href='views/vitals.php'">Intake & Vitals</button>
            
         </div>
 

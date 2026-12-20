@@ -7,7 +7,7 @@
 
 <title>Check Patient Reports</title>
 
-<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="../assets/common.css">
     <script src="assets/script.js" defer></script>
 </head>
 
@@ -98,80 +98,141 @@
 
 
 <hr>
-
 <h2 style="text-align: center;">Record Doctor Review Note</h2>
 
+<style>
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .error-message {
+        color: red;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .success-message {
+        color: green;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+</style>
 
 <div style="text-align: center;">
 
-<form action="#" method="post">
+<?php if (!empty($success) && empty($errors)): ?>
+    <p class="success-message">
+        <?= htmlspecialchars($success) ?>
+    </p>
+<?php endif; ?>
 
-<p>
- <label for="review_patient_id">Patient ID</label>
- <br>
+    <form action="../index.php?page=history" method="POST">
 
- <input type="text"
-id="review_patient_id"
- name="review_patient_id"
-placeholder="Enter ID">
-</p>
+        <!-- Patient ID -->
+        <div class="form-group">
+            <label for="review_patient_id">Patient ID</label>
+            <br>
 
-<p>
-<label for="review_patient_name">Patient Name</label>
- <br>
+            <input
+                type="text"
+                id="review_patient_id"
+                name="review_patient_id"
+                placeholder="Enter ID"
+                value="<?= htmlspecialchars($formData['review_patient_id'] ?? '') ?>"
+            >
 
-<input type="text"
-id="review_patient_name"
-name="review_patient_name"
- placeholder="Enter Name">
-</p>
+            <?php if (!empty($errors['review_patient_id'])): ?>
+                <p class="error-message">
+                    <?= htmlspecialchars($errors['review_patient_id']) ?>
+                </p>
+            <?php endif; ?>
+        </div>
 
-<p>
-<label for="review_status">Report Status</label>
- <br>
+        <!-- Patient Name -->
+        <div class="form-group">
+            <label for="review_patient_name">Patient Name</label>
+            <br>
 
- <select id="review_status" name="review_status">
+            <input
+                type="text"
+                id="review_patient_name"
+                name="review_patient_name"
+                placeholder="Enter Name"
+                value="<?= htmlspecialchars($formData['review_patient_name'] ?? '') ?>"
+            >
 
- <option value="normal">Normal</option>
+            <?php if (!empty($errors['review_patient_name'])): ?>
+                <p class="error-message">
+                    <?= htmlspecialchars($errors['review_patient_name']) ?>
+                </p>
+            <?php endif; ?>
+        </div>
 
- <option value="abnormal_nonurgent">
-  Abnormal — Non-urgent
-  </option>
+        <!-- Report Status -->
+        <div class="form-group">
+            <label for="review_status">Report Status</label>
+            <br>
 
-   <option value="critical">
-  Critical — Immediate Action
- </option>
+            <select id="review_status" name="review_status">
+                <option value="">Select Report Status</option>
 
-</select>
- </p>
+                <option value="normal"
+                    <?= ($formData['review_status'] ?? '') === 'normal' ? 'selected' : '' ?>>
+                    Normal
+                </option>
 
-<p>
-<label for="doctor_remark">
-  Doctor's Remark & Next Step
- </label>
- <br>
+                <option value="abnormal_nonurgent"
+                    <?= ($formData['review_status'] ?? '') === 'abnormal_nonurgent' ? 'selected' : '' ?>>
+                    Abnormal — Non-urgent
+                </option>
 
-<textarea id="doctor_remark"
-name="doctor_remark"
-rows="3"
-cols="50"
- placeholder="Write clinical interpretation, medicine adjustment, or follow-up plan..."></textarea>
- </p>
+                <option value="critical"
+                    <?= ($formData['review_status'] ?? '') === 'critical' ? 'selected' : '' ?>>
+                    Critical — Immediate Action
+                </option>
+            </select>
 
-<p>
-<button type="reset">Clear</button>
-<button type="submit">Save Review</button>
-</p>
+            <?php if (!empty($errors['review_status'])): ?>
+                <p class="error-message">
+                    <?= htmlspecialchars($errors['review_status']) ?>
+                </p>
+            <?php endif; ?>
+        </div>
 
-  </form>
+        <!-- Doctor's Remark -->
+        <div class="form-group">
+            <label for="doctor_remark">
+                Doctor's Remark & Next Step
+            </label>
+            <br>
+
+            <textarea
+                id="doctor_remark"
+                name="doctor_remark"
+                rows="3"
+                cols="50"
+                placeholder="Write clinical interpretation, medicine adjustment, or follow-up plan..."
+            ><?= htmlspecialchars($formData['doctor_remark'] ?? '') ?></textarea>
+
+            <?php if (!empty($errors['doctor_remark'])): ?>
+                <p class="error-message">
+                    <?= htmlspecialchars($errors['doctor_remark']) ?>
+                </p>
+            <?php endif; ?>
+        </div>
+
+        <p>
+            <button type="reset">Clear</button>
+            <button type="submit">Save Review</button>
+        </p>
+
+    </form>
 </div>
+
 <p>
-<button type="button"
- onclick="window.location.href='dash.html'">
- Back
- </button>
+    <button
+        type="button"
+        onclick="window.location.href='../index.php?page=dashboard'">
+        Back
+    </button>
 </p>
-
-</body>
-
-</html>
