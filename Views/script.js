@@ -1651,3 +1651,98 @@ window.resetWardFormDOM = window.resetAddWardForm;
 
     window.addEventListener('pagehide', () => sendDraftSave(true));
 })();
+
+window.resetLoginForm = function () {
+    window.__loginResetting = true;
+
+    const form = document.querySelector('.login-form');
+    if (form) {
+        form.reset();
+    }
+
+    ['userId', 'password'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+
+    document.querySelectorAll('.login-container .error-text').forEach((el) => {
+        el.textContent = '';
+    });
+
+    const notice = document.querySelector('.login-container .validation-notice');
+    if (notice) notice.remove();
+
+    const cookieClear = 'login_draft=; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+    document.cookie = `${cookieClear}; path=/`;
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    if (parts.length >= 1) {
+        document.cookie = `${cookieClear}; path=/${parts[0]}/`;
+    }
+
+    const baseUrl = window.location.pathname;
+    const clearUrl = `${baseUrl}?draft_action=clear`;
+
+    fetch(clearUrl, {
+        method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        keepalive: true
+    }).finally(() => {
+        window.location.replace(baseUrl);
+    });
+};
+
+//login//
+
+(function () {
+    const userIdEl = document.getElementById('userId');
+    const passwordEl = document.getElementById('password');
+    if (!userIdEl || !passwordEl) return;
+
+    const form = userIdEl.closest('form');
+    if (!form) return;
+
+    const baseUrl = window.location.pathname;
+    const draftSaveUrl = `${baseUrl}?draft_action=save`;
+
+    let isSubmittingSave = false;
+    let debounceTimer = null;
+
+    function sendDraftSave(useBeacon) {
+        if (isSubmittingSave || window.__loginResetting) return;
+        const body = JSON.stringify({
+            userId: userIdEl.value ?? ''
+        });
+
+        if (useBeacon && navigator.sendBeacon) {
+            const blob = new Blob([body], { type: 'text/plain;charset=UTF-8' });
+            navigator.sendBeacon(draftSaveUrl, blob);
+            return;
+        }
+
+        fetch(draftSaveUrl, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body,
+            keepalive: true
+        }).catch(() => {});
+    }
+
+    function scheduleAutoSave() {
+        if (isSubmittingSave || window.__loginResetting) return;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => sendDraftSave(false), 300);
+    }
+
+    ['input', 'change'].forEach((evt) => {
+        userIdEl.addEventListener(evt, scheduleAutoSave);
+    });
+
+    form.addEventListener('submit', () => {
+        isSubmittingSave = true;
+        clearTimeout(debounceTimer);
+    });
+
+    window.addEventListener('pagehide', () => sendDraftSave(true));
+})();

@@ -1108,3 +1108,27 @@ body[data-theme="dark"] .doctor-container {
     color: #e5e7eb !important;
     border-color: #243444 !important;
 }
+
+html[data-theme="dark"] .login-page .login-container {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+    border: 1px solid #334155 !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-theme="dark"] .login-page .login-container input {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border: 1px solid #475569 !important;
+}
+
+html[data-theme="dark"] .login-page .login-header h1,
+html[data-theme="dark"] .login-page .login-header p,
+html[data-theme="dark"] .login-page .login-container label,
+html[data-theme="dark"] .login-page .login-container p {
+    color: #e5e7eb !important;
+}
+
+html[data-theme="dark"] .login-page .login-container input::placeholder {
+    color: #94a3b8 !important;
+}
