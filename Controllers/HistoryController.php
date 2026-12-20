@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Load DoctorModel
-require_once __DIR__ . '/../Models/DoctorModel.php';
+require_once __DIR__ . '/../models/doctorModel.php';
 
 $doctorModel = new DoctorModel();
 
@@ -21,32 +21,37 @@ $formData = [
 $savedReview = null;
 $success = '';
 
-$allowedStatuses = [
-    'normal',
-    'abnormal_nonurgent',
-    'critical',
-];
+// Show success message only after a successful POST -> Redirect -> GET
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
-// Show success message after redirect
-if (
-    isset($_SESSION['review_saved']) &&
-    is_array($_SESSION['review_saved'])
-) {
-    $savedReview = $_SESSION['review_saved'];
-    unset($_SESSION['review_saved']);
+    if (
+        isset($_SESSION['review_saved']) &&
+        is_array($_SESSION['review_saved'])
+    ) {
+        $savedReview = $_SESSION['review_saved'];
 
-    $success = 'Doctor review saved successfully.';
+        unset($_SESSION['review_saved']);
+
+        $success = 'Doctor review saved successfully.';
+    }
 }
 
 // Handle review form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // Clear any previous success message
+    unset($_SESSION['review_saved']);
+
+    $savedReview = null;
+    $success = '';
+
+    // Receive submitted values
     $rawPatientId   = $_POST['review_patient_id'] ?? '';
     $rawPatientName = $_POST['review_patient_name'] ?? '';
     $rawStatus      = $_POST['review_status'] ?? '';
     $rawRemark      = $_POST['doctor_remark'] ?? '';
 
-    // Normalize and safely retain submitted values
+    // Normalize and retain submitted values
     $formData['review_patient_id'] = is_string($rawPatientId)
         ? strtoupper(trim($rawPatientId))
         : '';
@@ -66,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validate using DoctorModel
     $modelErrors = $doctorModel->validateReview($formData);
 
-    // Map Model's error messages to the fields used by hiistory.php
+    // Map validation errors to the corresponding form fields
     foreach ($modelErrors as $error) {
 
         if (stripos($error, 'Patient ID') !== false) {
@@ -93,6 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $_SESSION['reviews_temp'][] = $formData;
 
+        // Store success information for the next GET request
         $_SESSION['review_saved'] = $formData;
 
         // Redirect through the main index.php router
@@ -104,4 +110,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle = 'Check Patient Reports';
 
 // Load the View
-require_once __DIR__ . '/../Views/hiistory.php';
+require_once __DIR__ . '/../views/history.php';
