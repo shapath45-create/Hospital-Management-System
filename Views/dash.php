@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doctor Dashboard</title>
-   <link rel="stylesheet" href="Views/common.css">
+   <link rel="stylesheet" href="/Hospital-Management-System/Views/common.css?v=slate9">
     <script src="Views/script.js" defer></script>
 </head>
 <body class="doctor-dashboard-page">
@@ -22,10 +22,10 @@
         <p class="welcome-text">Welcome, Doctor! Manage your patients and medical activities.</p>
 
         <div class="dashboard-buttons">
-            <button type="button" onclick="window.location.href='views/app.php'">Check Appointments</button>
-            <button type="button" onclick="window.location.href='views/prescribe.php'">Prescribe Medicine</button>
-            <button type="button" onclick="window.location.href='views/history.php'">Check Treatment History</button>
-            <button type="button" onclick="window.location.href='views/vitals.php'">Intake & Vitals</button>
+            <button type="button" onclick="window.location.href='Views/app.php'">Check Appointments</button>
+            <button type="button" onclick="window.location.href='Views/prescribe.php'">Prescribe Medicine</button>
+            <button type="button" onclick="window.location.href='Views/history.php'">Check Treatment History</button>
+            <button type="button" onclick="window.location.href='Views/vitals.php'">Intake & Vitals</button>
            
         </div>
 
